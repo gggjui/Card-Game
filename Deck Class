@@ -1,0 +1,35 @@
+import PlayerClass
+import random
+
+
+class RandDeck:
+    Cards = []
+    size = 0
+
+    def __init__(self, length):
+        self.size = length
+        self.Cards = []
+        for i in range(0, self.size):
+           self.Cards.append((PlayerClass.Characters[random.randint(0,PlayerClass.row_count-1)]))
+
+
+    def CreateDeck(self):
+        for i in range(0,self.size):
+            self.Cards.append((PlayerClass.Characters[random.randint(0,5)].DeclareName()))
+        pass
+
+    def DeckCards(self):
+        Card_Hand = []
+        for i in range(0,self.size):
+            Card_Hand.append(self.Cards[i].DeclareName())
+        return Card_Hand
+
+
+#list_of_cards = [PlayerClass.Characters]
+#variable = Deck(list_of_cards)
+#print(variable.DeckCards())
+
+user1 = RandDeck(5)
+print(user1.DeckCards())
+user2 = RandDeck(5)
+print(user2.DeckCards())

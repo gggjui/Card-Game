@@ -1,0 +1,52 @@
+import csv
+import random
+from PIL import Image
+
+
+class Player:
+    name = ""
+    MaxHp = 0
+    Damage = 0
+    Hacks = 0
+    Stamina = 0
+
+
+    def __init__(self,Name, MaxHp, Damage, Hack, Stamina,):
+        self.name = Name
+        self.MaxHp = MaxHp
+        self.Damage = Damage
+        self.Hacks = Hack
+        self.Stamina = Stamina
+
+
+    def DeclareName(self):
+        return(self.name)
+
+
+data = []
+with open("Route to the excel file in the form of a csv file", mode = "r",encoding= 'utf-8-sig') as file:
+    reader = csv.DictReader(file)  # Automatically uses header row as keys
+    row = list(reader)
+    row_count = len(row)
+#   print(row_count)
+
+
+#CellValue = row[1]['Damage']
+#print (CellValue)
+Characters =[]
+for i in range (0,row_count):
+    Character = Player(row[i]['Name'],row[i]['Maxhealth'],row[i]['Damage'],row[i]['Hacks'],['Stamina'])
+    Characters.append(Character)
+
+#print(Characters[random.randint(0,row_count-1)].DeclareName())
+
+data = []
+for i in range(0,row_count):
+    data.append(Characters[i].DeclareName())
+
+#print(data)
+
+
+# This is the player class it is responsible for accessing the excel spreadsheet csv file and imputting the attributes
+# listed on the csv file into the class to create instances of the objects which are then appended to the list and can
+#which can be called upon by the deck
